@@ -240,16 +240,3 @@ No JUnit XML, HTML report, screenshot capture, or persistent Selenium log/report
 | Stack starts but test fails | Fixed 100-second startup wait may be insufficient | Inspect service readiness and Compose logs; do not treat the fixed delay as a health check. |
 
 For CI failures, begin with the **first failing step** and its error output. The workflow's `Collect Docker logs` step may provide service-level diagnostics, and `Stop i2b2 application` executes regardless of success or failure (`docker compose down -v`, which also removes Compose-managed volumes).
-
-## Verification Notes and Limitations
-
-This document is based on the complete ten-file PR #148 diff supplied in chat, including `.github/workflows/build-image.yml`, both Dockerfiles, the test requirements, Webclient build and startup scripts, Apache proxy configuration, and both Python test files. The supplied code was **reviewed, not executed**.
-
-The following could not be verified from those excerpts:
-
-- Contents and compatibility of the published `i2b2dev/i2b2:webclient_test_runner_v1` image (the local build recipe is available).
-- Contents of `i2b2-docker/pg/docker-compose.yml`, network naming, and full local deployment procedure.
-- Exact installed Selenium, pytest, Chromium and ChromeDriver versions (Python base image is 3.12).
-- Real execution logs, report artifacts, or observed pass/fail results.
-
-**Source formatting note:** The diff was pasted into chat with indentation flattened in places. Validate the checked-in YAML and Python syntax before execution. The source shows no completed test run, so expected output is illustrative.
